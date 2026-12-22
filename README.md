@@ -1,5 +1,7 @@
 # Screenshot Organizer
 
+> **Mac only for now.** Needs macOS 13 or later. There is no Windows or Linux version.
+
 A small Mac menu bar app that sorts screenshots into one folder per day:
 
 ```
@@ -13,7 +15,7 @@ It handles loose screenshots directly in Desktop, Documents and Downloads. Subfo
 
 ## Install
 
-Needs macOS 13 or later and Apple's Command Line Tools (`xcode-select --install`).
+You build the app yourself; there is no ready-made download yet. You need Apple's Command Line Tools (`xcode-select --install`).
 
 ```bash
 ./build.sh
