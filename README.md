@@ -15,7 +15,18 @@ It handles loose screenshots directly in Desktop, Documents and Downloads. Subfo
 
 ## Install
 
-You build the app yourself; there is no ready-made download yet. You need Apple's Command Line Tools (`xcode-select --install`).
+1. Download [Screenshot-Organizer.zip](https://github.com/realanshuman/screenshot-organizer/releases/latest/download/Screenshot-Organizer.zip) and open it to unzip. It works on Apple silicon and Intel Macs.
+2. Drag **Screenshot Organizer** to your `Applications` folder.
+3. Open it. macOS will block it the first time, because the app is not notarized by Apple. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. (On macOS 13 and 14 you can also right-click the app and choose **Open**.)
+4. Look for the photos icon in the menu bar. If macOS asks for access to your Desktop, Documents or Downloads, click Allow.
+
+The app uses the Python that comes with Apple's Command Line Tools. If you don't have them, macOS offers to install them, or you can run `xcode-select --install`.
+
+The daily run is off until you click **Organize Daily** in the menu.
+
+## Build it yourself
+
+Needs Apple's Command Line Tools.
 
 ```bash
 ./build.sh
@@ -24,7 +35,7 @@ ditto "build/Screenshot Organizer.app" ~/Applications/"Screenshot Organizer.app"
 open ~/Applications/"Screenshot Organizer.app"
 ```
 
-The app must be in the `Applications` folder inside your home folder for the daily run to work. If macOS asks for access to your Desktop, Documents or Downloads, click Allow. It may ask again after a rebuild.
+macOS may ask for folder access again after a rebuild.
 
 ## Menu
 
@@ -54,7 +65,7 @@ Undo logs are kept in `~/Library/Application Support/Screenshot Organizer`.
 
 - `main.swift`: the menu bar app
 - `organize_screenshots.py`: finding, moving, undo and the daily schedule
-- `build.sh`: builds the app into `build/`
+- `build.sh`: builds the app and the download zip into `build/`
 
 ## License
 

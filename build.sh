@@ -4,7 +4,10 @@ set -e
 cd "${0:A:h}"
 app="build/Screenshot Organizer.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-swiftc -O -target "$(uname -m)-apple-macos13.0" -swift-version 5 main.swift -o "$app/Contents/MacOS/Screenshot Organizer"
+for arch in arm64 x86_64; do  # Apple silicon and Intel
+  swiftc -O -target "$arch-apple-macos13.0" -swift-version 5 main.swift -o "build/organizer-$arch"
+done
+lipo -create build/organizer-arm64 build/organizer-x86_64 -output "$app/Contents/MacOS/Screenshot Organizer"
 cp organize_screenshots.py "$app/Contents/Resources/"
 why="To sort your screenshots into day folders."
 cat > "$app/Contents/Info.plist" <<P
@@ -25,4 +28,5 @@ cat > "$app/Contents/Info.plist" <<P
 </dict></plist>
 P
 codesign --force --sign - "$app"
-echo "Built $app"
+ditto -c -k --keepParent "$app" build/Screenshot-Organizer.zip
+echo "Built $app and build/Screenshot-Organizer.zip"

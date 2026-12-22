@@ -35,7 +35,16 @@ STATE = HOME / "Library" / "Application Support" / "Screenshot Organizer"
 LABEL = "local.screenshot-organizer"
 AGENT = HOME / "Library" / "LaunchAgents" / (LABEL + ".plist")
 
-APP = HOME / "Applications" / "Screenshot Organizer.app"
+
+def app_path():
+    """The app this script is inside, or the usual place when run from source."""
+    for parent in Path(__file__).resolve().parents:
+        if parent.suffix == ".app":
+            return parent
+    return HOME / "Applications" / "Screenshot Organizer.app"
+
+
+APP = app_path()
 
 IMAGES = {".png", ".jpg", ".jpeg", ".heic", ".tiff", ".gif", ".pdf"}
 NAME = re.compile(r"^(Screenshot|Screen Shot) (\d{4}-\d{2}-\d{2})\b", re.I)
@@ -197,8 +206,10 @@ def status():
 
 def daily_on():
     program = APP / "Contents" / "MacOS" / "Screenshot Organizer"
-    if not program.exists():
-        print(f"The app needs to be in {short(APP.parent)} first.", file=sys.stderr)
+    # Elsewhere (Downloads, or the temporary copy macOS opens it from) the path would not last.
+    if APP.parent not in (Path("/Applications"), HOME / "Applications") or not program.exists():
+        print("Move Screenshot Organizer to your Applications folder, open it from there, "
+              "and try again.", file=sys.stderr)
         return 1
     STATE.mkdir(parents=True, exist_ok=True)
     AGENT.parent.mkdir(parents=True, exist_ok=True)
