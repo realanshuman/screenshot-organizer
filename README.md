@@ -55,3 +55,7 @@ Undo logs are kept in `~/Library/Application Support/Screenshot Organizer`.
 - `main.swift`: the menu bar app
 - `organize_screenshots.py`: finding, moving, undo and the daily schedule
 - `build.sh`: builds the app into `build/`
+
+## License
+
+[MIT](LICENSE)
